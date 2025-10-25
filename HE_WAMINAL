@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+int main() {
+    int choice;
+    float balance = 500.00;
+    float deposit, withdraw;
+
+    do {
+        printf("\n==== Simple ATM Menu ====\n");
+        printf("[1] Balance Inquiry\n");
+        printf("[2] Deposit\n");
+        printf("[3] Withdraw\n");
+        printf("[4] Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                printf("\nYour current balance is: P%.2f\n", balance);
+                break;
+
+            case 2:
+                printf("\nEnter amount to deposit: P");
+                scanf("%f", &deposit);
+                if (deposit > 0) {
+                    balance += deposit;
+                    printf("You have deposited P%.2f\n", deposit);
+                    printf("New balance: P%.2f\n", balance);
+                } else {
+                    printf("Invalid deposit amount!\n");
+                }
+                break;
+
+            case 3:
+                printf("\nEnter amount to withdraw: P");
+                scanf("%f", &withdraw);
+                if (withdraw <= 0) {
+                    printf("Invalid withdrawal amount!\n");
+                } else if (balance - withdraw < 100.00) {
+                    printf("Withdrawal denied! You must maintain at least P100.00 in your account.\n");
+                } else {
+                    balance -= withdraw;
+                    printf("You have withdrawn P%.2f\n", withdraw);
+                    printf("Remaining balance: P%.2f\n", balance);
+                }
+                break;
+
+            case 4:
+                printf("\nThank you for using our ATM. Goodbye!\n");
+                break;
+
+            default:
+                printf("\nInvalid choice! Please try again.\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
